@@ -2,7 +2,7 @@
 #
 # The baseline every justwordsai code repository carries. Copy this file to .pre-commit-config.yaml
 # and keep the version line. Add repository-specific hooks below the baseline.
-# Standard and changelog: https://github.com/justwordsai/red-teaming/blob/main/docs/pre-commit-standard.md
+# Standard and changelog: https://github.com/justwordsai/just-security/blob/main/docs/pre-commit-standard.md
 repos:
   - repo: https://github.com/gitleaks/gitleaks
     rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e # v8.30.1

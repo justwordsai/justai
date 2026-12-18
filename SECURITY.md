@@ -26,7 +26,7 @@ pre-commit install           # once per clone
 ## Standards
 
 Our security practices, the scanner matrix and the CIS and OWASP mapping live in
-[justwordsai/red-teaming](https://github.com/justwordsai/red-teaming). Read
-[`practices/`](https://github.com/justwordsai/red-teaming/tree/main/practices) before you change
+[justwordsai/just-security](https://github.com/justwordsai/just-security). Read
+[`practices/`](https://github.com/justwordsai/just-security/tree/main/practices) before you change
 code that authenticates a caller, touches tenant-owned data, stores a credential or returns an
 error.

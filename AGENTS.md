@@ -15,6 +15,6 @@ full policy.
   code, tests, fixtures, logs or documentation. If you find one already committed, stop and report
   it in `#software-security`; do not only delete it.
 - **Follow the security practices** in
-  [justwordsai/red-teaming](https://github.com/justwordsai/red-teaming/tree/main/practices) when a
+  [justwordsai/just-security](https://github.com/justwordsai/just-security/tree/main/practices) when a
   change authenticates a caller, reads or writes tenant-owned data, stores or compares a
   credential, or builds an error response.

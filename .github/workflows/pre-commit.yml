@@ -30,3 +30,14 @@ jobs:
         env:
           BASE_REF: ${{ github.base_ref }}
         run: uvx pre-commit run --show-diff-on-failure --from-ref "origin/${BASE_REF}" --to-ref HEAD
+      # The gitleaks hook only reads staged changes, and nothing is staged in CI, so the step
+      # above does not scan for secrets. This one does: every commit the pull request adds,
+      # so a secret that was added and then removed still fails. Same version as the hook.
+      - name: Scan this pull request's commits for secrets
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          docker run --rm -v "$PWD:/repo" -w /repo \
+            ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f \
+            git --redact --no-banner --exit-code 1 --log-opts="${BASE}..${HEAD}" .
