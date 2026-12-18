@@ -13,8 +13,8 @@ full policy.
   to `.gitleaksignore` with the reason.
 - **Never commit a secret**: no keys, tokens, passwords, connection strings or customer data, in
   code, tests, fixtures, logs or documentation. If you find one already committed, stop and report
-  it in `#software-security`; do not only delete it.
+  it through `SECURITY.md`; do not only delete it.
 - **Follow the security practices** in
-  [justwordsai/just-security](https://github.com/justwordsai/just-security/tree/main/practices) when a
+  the internal `justwordsai/just-security` repository (`practices/`) when a
   change authenticates a caller, reads or writes tenant-owned data, stores or compares a
   credential, or builds an error response.

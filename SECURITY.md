@@ -2,8 +2,11 @@
 
 ## Report a problem
 
-Post in `#software-security` on Slack, or tell the engineering lead directly. Do not open a public
-issue, and do not paste a credential, a token or customer data into the report.
+This repository is public. To report a vulnerability, use GitHub's private reporting:
+[Report a vulnerability](https://github.com/justwordsai/justai/security/advisories/new). Do not
+open a public issue, and do not include a credential, a token or customer data in the report.
+
+JustAI staff can also post in `#software-security` on Slack.
 
 A committed secret is an incident even if the commit is reverted. Rotate the credential first, then
 remove it from the code.
@@ -25,8 +28,6 @@ pre-commit install           # once per clone
 
 ## Standards
 
-Our security practices, the scanner matrix and the CIS and OWASP mapping live in
-[justwordsai/just-security](https://github.com/justwordsai/just-security). Read
-[`practices/`](https://github.com/justwordsai/just-security/tree/main/practices) before you change
-code that authenticates a caller, touches tenant-owned data, stores a credential or returns an
-error.
+JustAI's security practices and standards live in an internal repository,
+`justwordsai/just-security`. Staff should read its `practices/` folder before changing code that
+authenticates a caller, touches tenant-owned data, stores a credential or returns an error.
