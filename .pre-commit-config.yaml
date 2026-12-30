@@ -1,4 +1,4 @@
-# jai-pre-commit-config version: 1.0.0
+# jai-pre-commit-config version: 1.1.0
 #
 # The baseline every justwordsai code repository carries. Copy this file to .pre-commit-config.yaml
 # and keep the version line. Add repository-specific hooks below the baseline.
@@ -12,6 +12,10 @@ repos:
     rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # v6.0.0
     hooks:
       - id: detect-private-key
+      # Without --assume-in-merge the hook exits at once unless a merge is in progress, so in CI it
+      # checked nothing.
       - id: check-merge-conflict
+        args: [--assume-in-merge]
       - id: check-added-large-files
-        args: [--maxkb=1024]
+        # Without --enforce-all the hook reads only staged files, and CI stages none.
+        args: [--maxkb=1024, --enforce-all]
